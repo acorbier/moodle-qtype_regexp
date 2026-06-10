@@ -46,7 +46,7 @@ Feature: Test editing a Regexp question
     And I set the following fields to these values:
       | behaviour | immediatefeedback |
     And I press "Save preview options and start again"
-    And I set the field with xpath "//div[@class='answer']//input[contains(@id, '1_answer')]" to "white"
+    And I set the field "Answer:" to "white"
     And I press "Check"
     And I should see "Missing blue!"
     And I should see "General feedback:"

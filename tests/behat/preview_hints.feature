@@ -32,13 +32,13 @@ Feature: Preview a Regexp question with hints
     And I press "saverestart"
     And I wait "5" seconds
     And I wait until "Buy next letter" "button" exists
-    And I set the field with xpath "//div[@class='answer']//input[contains(@id, '1_answer')]" to "it's"
+    And I set the field "Answer:" to "it's"
     And I press "Check"
     Then I should see "Incorrect"
     And I should see "Missing blue!"
     And I press "Buy next letter"
     And I should see "Added letter:"
-    And I set the field with xpath "//div[@class='answer']//input[contains(@id, '1_answer')]" to "it's blue, white and red"
+    And I set the field "Answer:" to "it's blue, white and red"
     And I click on "Check" "button"
     And I click on "Submit and finish" "button"
     Then I should see "The best answer."

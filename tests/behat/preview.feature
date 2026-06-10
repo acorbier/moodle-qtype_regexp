@@ -30,7 +30,7 @@ Feature: Preview a Regexp question
     And I set the following fields to these values:
       | behaviour | immediatefeedback |
     And I press "saverestart"
-    And I set the field with xpath "//div[@class='qtext']//input[contains(@id, '1_answer')]" to "cat"
+    And I set the field "Answer Question 1" to "cat"
     And I press "Check"
     Then I should see "The best answer."
 
@@ -42,7 +42,7 @@ Feature: Preview a Regexp question
     And I set the following fields to these values:
       | behaviour | immediatefeedback |
     And I press "saverestart"
-    And I set the field with xpath "//div[@class='answer']//input[contains(@id, '1_answer')]" to "it's blue, white and red"
+    And I set the field "Answer:" to "it's blue, white and red"
     And I press "Check"
     Then I should see "The best answer."
     And I should see "General feedback: OK"
@@ -64,7 +64,7 @@ Feature: Preview a Regexp question
     And I set the following fields to these values:
       | behaviour | immediatefeedback |
     And I press "saverestart"
-    And I set the field with xpath "//div[@class='answer']//input[contains(@id, '1_answer')]" to "they are blue, white, red"
+    And I set the field "Answer:" to "they are blue, white, red"
     And I press "Check"
     Then I should see "An acceptable answer."
     And I should see "General feedback: OK"
@@ -87,17 +87,17 @@ Feature: Preview a Regexp question
       | behaviour | immediatefeedback |
       | rightanswer | 0 |
     And I press "saverestart"
-    And I set the field with xpath "//div[@class='answer']//input[contains(@id, '1_answer')]" to "it's white and red"
+    And I set the field "Answer:" to "it's white and red"
     And I press "Check"
     Then I should see "Misplaced words"
     And I should see "Missing blue!"
     And I press "Start again"
-    And I set the field with xpath "//div[@class='answer']//input[contains(@id, '1_answer')]" to "it's black and orange"
+    And I set the field "Answer:" to "it's black and orange"
     And I press "Check"
     Then I should see "Wrong words Misplaced words"
     And I should see "You have not even found one of the colors of the French flag!"
     And I press "Start again"
-    And I set the field with xpath "//div[@class='answer']//input[contains(@id, '1_answer')]" to "it's blue and orange"
+    And I set the field "Answer:" to "it's blue and orange"
     And I press "Check"
     Then I should see "Wrong words Misplaced words"
     And I should see "You have not found all the colors of the French flag!"

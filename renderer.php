@@ -98,16 +98,21 @@ class qtype_regexp_renderer extends qtype_renderer {
         $input = html_writer::empty_tag('input', $inputattributes) . $feedbackimg;
 
         if ($placeholder) {
-            $questiontext = substr_replace($questiontext, $input,
+            $inputinplace = html_writer::tag('label', $options->add_question_identifier_to_label(get_string('answer')),
+                    ['for' => $inputattributes['id'], 'class' => 'visually-hidden']);
+            $inputinplace .= $input;
+            $questiontext = substr_replace($questiontext, $inputinplace,
                     strpos($questiontext, $placeholder), strlen($placeholder));
         }
 
         $result = html_writer::tag('div', $questiontext, ['class' => 'qtext']);
 
         if (!$placeholder) {
-            $result .= html_writer::start_tag('div', ['class' => 'ablock']);
-            $result .= get_string('answer', 'qtype_shortanswer',
-                    html_writer::tag('div', $input, ['class' => 'answer']));
+			$result .= html_writer::start_tag('div', ['class' => 'ablock']);
+			$answerspan = html_writer::tag('span', $input, array('class' => 'answer'));
+			$result .= html_writer::tag('label', get_string('answer', 'qtype_shortanswer',
+                    html_writer::tag('div', $input, ['class' => 'answer'])),
+                    array('for' => $inputattributes['id']));
             $result .= html_writer::end_tag('div');
         }
 

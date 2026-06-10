@@ -34,8 +34,8 @@ Feature: Test creating a Regexp question with validation warnings
       | id_feedback_2        | Not quite.                                |
     Then I should see "ERROR! In Answers with a grade > 0 these unescaped metacharacters are not allowed: . ^ $ * + { } \"
     And I should see "ERROR! Check your parentheses or square brackets!"
-    Then I set the field with xpath "//input[contains(@id, 'id_answer_1')]" to "approximately \$800"
-    Then I set the field with xpath "//input[contains(@id, 'id_answer_2')]" to "(\$798|798 dollars)"
+    Then I set the field "Answer 2" to "approximately \$800"
+    Then I set the field "Answer 3" to "(\$798|798 dollars)"
     And I press "id_updatebutton"
     And I click on "Show/Hide alternate answers" "link"
     And I click on "id_showalternate" "button"
